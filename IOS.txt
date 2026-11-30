@@ -1,0 +1,7 @@
+ACTUALIZACION DE ARRANQUE EN IOS
+El arranque detecta Safari, Chrome en iPhone/iPad y el modo de escritorio del iPad.
+Al terminar de preparar el motor aparece Toca para jugar. Esa pulsacion dentro de la consola reanuda el juego y su audio.
+Se usan nucleos WebGL 1 en iOS. Los recursos se descomprimen secuencialmente y solo se prepara el nucleo de la consola elegida para reducir el pico de memoria.
+Los errores de inicio se muestran en el menu; las partidas siguen usando el almacenamiento de PokeRetro.
+Para actualizar: abre la web con conexion, deja que termine de cargar, cierra todas las pestanas de PokeRetro y la app instalada, y vuelve a abrir.
+Verificacion: pruebas automaticas de deteccion y audio superadas. Esmeralda y Cristal arrancan al activar la ruta iOS en el navegador de escritorio de revision. Esto NO equivale a una prueba en WebKit ni en un iPhone real; falta confirmacion en el dispositivo del usuario.

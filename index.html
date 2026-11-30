@@ -321,10 +321,8 @@ async function toggleFullscreen() {
   const surface = $("#game-surface");
   showOptions(false);
   try {
-    if (document.fullscreenElement) {
-      explicitFullscreenExit = true;
-      await document.exitFullscreen();
-    } else if ($("#player").classList.contains("expanded")) $("#player").classList.remove("expanded");
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if ($("#player").classList.contains("expanded")) $("#player").classList.remove("expanded");
     else if (surface.requestFullscreen) await surface.requestFullscreen();
     else $("#player").classList.add("expanded");
   } catch (error) {
@@ -343,13 +341,7 @@ window.pokeRetroShortcut = (event) => {
   else void toggleFullscreen();
 };
 window.addEventListener("keydown", window.pokeRetroShortcut, true);
-var wasFullscreen = false;
-var explicitFullscreenExit = false;
 document.addEventListener("fullscreenchange", () => {
-  const active = !!document.fullscreenElement;
-  if (wasFullscreen && !active && !explicitFullscreenExit && current) void close();
-  wasFullscreen = active;
-  explicitFullscreenExit = false;
   frame?.contentWindow.focus();
 });
 function controls(enabled) {

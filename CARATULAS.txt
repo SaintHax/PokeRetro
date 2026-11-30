@@ -1,0 +1,7 @@
+GALERIA
+Solo caratulas visibles, orden cronologico, rejilla adaptable de 6/4/3/2 columnas.
+Sin titulo Juegos, contador, nombres debajo, plataformas ni simbolo de reproduccion.
+Los botones conservan nombres accesibles para lectores de pantalla y navegacion con teclado/mando.
+Revisadas visualmente las 12 portadas: 11 ya estaban en castellano. Mundo Misterioso se sustituyo por la edicion espanola (855x861), sin recortar ni deformar.
+Fuente: https://www.wikidex.net/wiki/Archivo:Car%C3%A1tula_Pok%C3%A9mon_Mundo_Misterioso_equipo_de_rescate_rojo.png
+Probadas 12 imagenes cargadas, texto visible vacio en la rejilla, escritorio/movil y apertura de Mundo Misterioso.

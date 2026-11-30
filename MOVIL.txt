@@ -1,0 +1,11 @@
+MOVIL E INSTALACION
+Android: abre la web en Chrome y pulsa Instalar. Si Chrome ofrece su dialogo, se abre directamente; si no, se muestran los pasos del menu.
+iPhone/iPad: abre en Safari, Compartir > Anadir a pantalla de inicio. No existe el mismo aviso programatico de Chrome; la web muestra instrucciones.
+Usa un navegador actualizado. Los juegos y las BIOS siguen dentro del HTML.
+Para publicar la version instalable, sube tambien manifest.webmanifest, sw.js y icons/ junto a index.html.
+Espera a que aparezca Disponible sin conexion antes de desconectarte. La primera descarga incluye la coleccion completa.
+Las actualizaciones se preparan en segundo plano y entran al cerrar todas las ventanas de la app y volver a abrir. No se recarga una partida en marcha.
+En movil: cruceta, A/B, L/R, Start/Select y boton Opciones. Soporte para varios dedos; orientacion vertical y horizontal; margenes para notch.
+Los guardados pertenecen al navegador/app y dispositivo: exporta una copia desde Partidas para trasladarlos. Safari y la app instalada pueden tener almacenamiento separado.
+Validado: interfaz a 390x844 y 700x390, GBA con BIOS, Start, abrir/cerrar opciones y regresar a biblioteca, reapertura offline con servidor apagado. Cuatro pruebas automaticas de multitactil/PWA, seis de mandos/trucos y regresion F11 superadas.
+Limitacion: no se ha probado en iPhone ni Android fisicos ni el dialogo nativo de instalacion en esos dispositivos.

@@ -1,11 +1,10 @@
 MOVIL E INSTALACION
-Android: abre la web en Chrome y pulsa Instalar. Si Chrome ofrece su dialogo, se abre directamente; si no, se muestran los pasos del menu.
-iPhone/iPad: abre en Safari, Compartir > Anadir a pantalla de inicio. No existe el mismo aviso programatico de Chrome; la web muestra instrucciones.
-Usa un navegador actualizado. Los juegos y las BIOS siguen dentro del HTML.
-Para publicar la version instalable, sube tambien manifest.webmanifest, sw.js y icons/ junto a index.html.
-Espera a que aparezca Disponible sin conexion antes de desconectarte. La primera descarga incluye la coleccion completa.
-Las actualizaciones se preparan en segundo plano y entran al cerrar todas las ventanas de la app y volver a abrir. No se recarga una partida en marcha.
-En movil: cruceta, A/B, L/R, Start/Select y boton Opciones. Soporte para varios dedos; orientacion vertical y horizontal; margenes para notch.
+La instalacion utiliza unicamente la opcion nativa del navegador. La pagina no muestra banner ni boton propios ni intercepta beforeinstallprompt.
+En Chrome: usa Instalar en el navegador cuando este disponible. En iPhone/iPad: Safari > Compartir > Anadir a pantalla de inicio.
+Los juegos y las BIOS siguen dentro del HTML. Para publicar la app instalable, conserva manifest.webmanifest, sw.js e icons/ junto a index.html.
+La primera carga guarda la coleccion completa para uso sin conexion, si hay espacio disponible. Las actualizaciones entran al cerrar todas las ventanas de la app y volver a abrir; no interrumpen una partida.
+Mando redisenado con SVG y CSS: cruceta, A/B, L/R, Start/Select y opciones. Sin emojis en los controles tactiles. Imagen con proporcion original, controles fuera de la pantalla del juego y margenes para notch.
+En vertical, pantalla arriba a todo el ancho disponible y carcasa clara debajo. En horizontal, laterales estrechos y pantalla maximizada entre ambos.
 Los guardados pertenecen al navegador/app y dispositivo: exporta una copia desde Partidas para trasladarlos. Safari y la app instalada pueden tener almacenamiento separado.
-Validado: interfaz a 390x844 y 700x390, GBA con BIOS, Start, abrir/cerrar opciones y regresar a biblioteca, reapertura offline con servidor apagado. Cuatro pruebas automaticas de multitactil/PWA, seis de mandos/trucos y regresion F11 superadas.
-Limitacion: no se ha probado en iPhone ni Android fisicos ni el dialogo nativo de instalacion en esos dispositivos.
+Validado en navegador: GBA a 390x844 y 844x390; GBC a 320x568; sin solapamientos entre controles ni sobre el juego; Start, opciones y salida. Pruebas automaticas de entrada multitactil, service worker y manifiesto superadas.
+No se ha probado en iPhone ni Android fisicos.

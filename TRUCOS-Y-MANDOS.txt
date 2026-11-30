@@ -1,0 +1,61 @@
+TRUCOS Y MANDOS — 30/11/2026
+
+MENU
+Seis acciones principales. Los guardados se agrupan en Partidas y solo se
+muestra Continuar ultima sesion si existe una instantanea. Controles y mando
+incluye seleccion de dispositivo, configuracion de botones y prueba de entradas.
+
+TRUCOS
+Caramelos Raros preconfigurados para los 11 juegos de la saga principal.
+Empiezan desactivados en cada apertura. Mundo Misterioso usa Semilla Jubilo,
+no Carameloraro; no se aplica a ese juego un codigo de otra edicion.
+Se conserva en memoria una instantanea previa a la primera activacion correcta,
+restaurable con Deshacer truco durante esa sesion. Los objetos obtenidos no
+se eliminan simplemente al apagar un truco.
+
+GB/GBC: se dan 99 caramelos reemplazando el primer objeto, solo si el inventario
+contiene al menos un objeto. Se modifica la WRAM fisica de una copia del estado
+Gambatte. Se evita el codigo continuo 91 de Cristal, no soportado por la version
+del motor, y el equivalente 01 que escribe en el banco seleccionado por el juego.
+La prueba real con un estado exportado detecto escrituras indeseadas del codigo
+01 en bancos 5/6 durante la intro. La implementacion final solo toca banco 1.
+GBA: presets GameShark/CodeBreaker. Ubicacion e instrucciones en el propio menu.
+No se ha completado una partida de prueba en cada una de las 11 ediciones.
+Se ha probado el registro/apagado del truco y la modificacion de memoria GB/GBC
+con pruebas automatizadas, sin afirmar validacion visual de cada inventario GBA.
+
+FUENTES CONSULTADAS
+Tabla de objetos, codigos y diferencias de idioma GB:
+https://pokelive.es.tl/pokemon-rojo-s-azul-s-amarillo.htm
+Inventario GB en espanol (D323; Amarillo D322): tabla de idiomas anterior y
+https://archives.glitchcity.info/forums/board-107/thread-5683/page-0.html
+Oro/Plata D5B8; Cristal D893; Carameloraro 0x20:
+https://pokelive.es.tl/pokemon-cristal-s-oro-s-plata.htm
+Rubi/Zafiro 148ACF21 563F363D (primer objeto mochila, ingles/espanol):
+https://pokelive.es.tl/pokemon-rubi-s-safiro.htm
+Esmeralda BFF956FA 2F9EC50D (PC):
+https://www.centropkmn.com/seccion/trucos/trucos-pokemon-esmeralda/
+https://gameshark-para-pokemon.fandom.com/es/wiki/Gamesharks_pokemon_esmeralda_espa%C3%B1ol
+Rojo Fuego/Verde Hoja 82025840 0044 (PC):
+https://www.pokeuniverso.com/2021/08/caramelos-raros-infinitos-cheats-pokemon-rojo-fuego-verde-hoja-gba.html
+Implementacion de GameShark y estados del core:
+https://github.com/EmulatorJS/gambatte-libretro/blob/master/libgambatte/src/interrupter.cpp
+https://github.com/EmulatorJS/gambatte-libretro/blob/master/libgambatte/src/statesaver.cpp
+mGBA: se usa resetCheat al apagar, porque algunas versiones ignoran enabled=false:
+https://github.com/mgba-emu/mgba/blob/master/src/platform/libretro/libretro.c
+
+MANDOS
+Se excluyen receptores de audio (incluido HyperX Cloud III S, 03f0:06be).
+En automatico se prioriza mapping standard y se puede cambiar al pulsar un boton
+en otro mando valido. Seleccion manual por id, resistente a indices dispersos.
+Perfiles personalizados guardados en navegador. Configuracion de cruceta,
+A/B, Start/Select, L/R y boton de overlay; crucetas sobre ejes compatibles.
+Al cambiar o desconectar un mando se liberan entradas. Se exige soltar A al
+entrar al juego para que el mismo toque no pulse A dentro de la partida.
+No se ha verificado un mando fisico en el navegador de pruebas.
+
+PRUEBAS
+6 pruebas automatizadas de regresion, todas correctas, mas prueba F11/Esc.
+Navegador: menu, preset inicialmente desactivado, activar/apagar/deshacer y
+exportar punto exacto comprobados. La prueba de importacion con selector de
+archivos se bloqueo en la herramienta del navegador; no se declara superada.

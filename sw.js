@@ -1,4 +1,4 @@
-const PREFIX='pokeretro-app-',CACHE=PREFIX+'a060b7a6ecb1';
+const PREFIX='pokeretro-app-',CACHE=PREFIX+'43cc1a75cf5d';
 const ROOT=new URL('./',self.location.href).href;
 const shell=['./','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(shell.map(p=>new Request(new URL(p,ROOT),{cache:'reload'})));})()));

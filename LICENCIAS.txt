@@ -1,0 +1,34 @@
+# Motores y componentes de terceros
+
+PokéRetro HTML incluye los archivos necesarios para ejecutar los juegos sin conexión desde un servidor local. No descarga motores durante el uso.
+
+## EmulatorJS 4.2.3
+
+- Proyecto: https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3
+- Distribución de activos usada: https://cdn.emulatorjs.org/4.2.3/data/
+- Licencia: GPL-3.0, copia íntegra en `vendor/emulatorjs/LICENSE`.
+- Código fuente JavaScript legible incluido en `vendor/emulatorjs/data/src/`.
+- `emulator.min.js` es un bundle **sin minificar**, concatenado en el orden del loader original; se conserva ese nombre por compatibilidad.
+- Modificaciones de PokéRetro HTML: `checkForUpdates()` no realiza solicitudes de red; un motor local ausente produce un error visible y no intenta descargarlo de un CDN. Estos cambios están presentes tanto en el fuente como en el bundle.
+- Se incluyen estilos, traducciones española y RetroArch, controles táctiles, gestor de mandos, almacenamiento y descompresores 7z/ZIP/RAR. Los avisos de terceros originales se conservan en los archivos.
+
+## Cores WebAssembly
+
+Se incluyen Gambatte (GB/GBC) y mGBA (GBA), tanto variantes estándar como legacy. Son los binarios distribuidos con EmulatorJS 4.2.3, build de interfaz 2.0.2, compatibles con EmulatorJS >=4.2.2. Los reportes de compilación están en `data/cores/reports/`.
+
+- Gambatte: https://github.com/EmulatorJS/gambatte-libretro — GNU GPL, licencia exacta del binario en `core-info/gambatte/license.txt`.
+- mGBA: https://github.com/EmulatorJS/mgba — Mozilla Public License 2.0, licencia exacta del binario en `core-info/mgba/license.txt`.
+- Integración/build de cores: https://github.com/EmulatorJS/build
+- Cada paquete `.data` contiene JavaScript, WASM, datos de build, metadatos de core y licencia. También se han extraído estos metadatos y licencias en `vendor/emulatorjs/core-info/`.
+- Se verificaron la extracción de los cuatro paquetes y `WebAssembly.validate()` sobre los cuatro binarios. Esta validación comprueba su integridad, no sustituye a la prueba de reproducción en navegador.
+
+Las ROMs del usuario y las carátulas que añada conservan sus respectivas licencias. No forman parte de las licencias de estos motores.
+
+## Adaptador de la aplicación
+
+La integración fija la versión 4.2.3 y utiliza algunas APIs internas de `EJS_emulator.gameManager`. Una actualización de EmulatorJS requiere revisar el adaptador y repetir las pruebas de lanzamiento, guardado, importación y exportación.
+
+BIOS integradas: gb_bios.bin, gbc_bios.bin y gba_bios.bin aportadas por el
+usuario el 30/11/2026. No están cubiertas por las licencias libres del motor.
+Las alternativas SameBoy/emibios se conservan solo en herramientas/bios-alternativas
+y no son las BIOS ejecutadas ni están integradas en el HTML final.
